@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b3d2e" />
+  <title>لوحة الإدارة - عداد المشاوير</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>لوحة الإدارة</h1>
+    <p class="muted">تغيير السعر وتصدير config.json للنشر على GitHub Pages</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="row wrap">
+        <a class="link" href="./index.html">← رجوع للعداد</a>
+        <button class="btn ghost" id="syncBtn" type="button">جلب config.json من النت</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <form id="adminForm" class="form">
+        <label class="field">
+          <span>سعر المتر (جنيه)</span>
+          <input id="pricePerMeter" type="number" inputmode="decimal" step="0.01" min="0" required />
+        </label>
+
+        <label class="field">
+          <span>سعر فتح العداد (اختياري)</span>
+          <input id="baseFare" type="number" inputmode="decimal" step="0.5" min="0" />
+        </label>
+
+        <label class="field">
+          <span>حد أدنى للرحلة (اختياري)</span>
+          <input id="minFare" type="number" inputmode="decimal" step="0.5" min="0" />
+        </label>
+
+        <div class="row wrap">
+          <button class="btn primary" type="submit">حفظ محليًا</button>
+          <button class="btn" id="exportBtn" type="button">تصدير config.json</button>
+        </div>
+
+        <p class="hint">
+          ⚠️ GitHub Pages تطبيق ستاتيكي، فالحفظ “محليًا” بيغير السعر على موبايل الأدمن فقط.
+          لتحديث كل السواقين: انسخ الـ JSON المصدّر واستبدله داخل ملف <code>config.json</code> في الـ repo ثم اعمل Commit.
+        </p>
+
+        <div class="divider"></div>
+
+        <div class="label">الحالة</div>
+        <div class="small" id="status">—</div>
+
+        <div class="divider"></div>
+
+        <div class="label">JSON للتحديث على GitHub</div>
+        <textarea id="exportArea" class="textarea" rows="8" readonly></textarea>
+      </form>
+    </section>
+  </main>
+
+  <script src="./js/admin.js"></script>
+</body>
+</html>
